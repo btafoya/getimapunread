@@ -10,17 +10,36 @@ Connects to one or more IMAP accounts using app passwords (no OAuth), fetches up
 go install github.com/btafoya/getimapunread@latest
 ```
 
-Or build from source:
+Or build and install from source:
 
 ```sh
 git clone https://github.com/btafoya/getimapunread
 cd getimapunread
-go build -o getimapunread .
+make install          # installs to ~/.local/bin
+make install-globally # installs to /usr/local/bin (requires sudo)
 ```
+
+## First run
+
+If `~/.config/getimapunread/config.toml` doesn't exist, the app will prompt you to set up your first account interactively:
+
+```text
+No config found. Let's set up your first account.
+
+Account name (e.g. personal): personal
+IMAP host (e.g. imap.gmail.com): imap.gmail.com
+Port [993]:
+Username / email: me@gmail.com
+App password: xxxx xxxx xxxx xxxx
+
+Config written to /home/you/.config/getimapunread/config.toml
+```
+
+The config is created with permissions `0600`. To add more accounts afterwards, edit the file directly.
 
 ## Configuration
 
-Create `~/.config/getimapunread/config.toml`:
+`~/.config/getimapunread/config.toml` supports multiple named accounts:
 
 ```toml
 [accounts.personal]
@@ -36,7 +55,7 @@ user = "you@work.com"
 pass = "your-app-password"
 ```
 
-`port` defaults to 993 (IMAPS) if omitted.
+`port` defaults to 993 if omitted.
 
 See [`config-example.toml`](config-example.toml) for a copy-paste starting point.
 
@@ -82,6 +101,7 @@ Always valid JSON on stdout. Agents should branch on `status`.
 ```
 
 **No unread messages:**
+
 ```json
 {
   "status": "ok",
@@ -91,6 +111,7 @@ Always valid JSON on stdout. Agents should branch on `status`.
 ```
 
 **Error:**
+
 ```json
 {
   "status": "error",
@@ -106,3 +127,16 @@ Always valid JSON on stdout. Agents should branch on `status`.
 - Returns the 50 oldest unread messages when there are more than 50
 - Fetches envelope headers only (no body transfer) — fast even on large mailboxes
 - All IMAP connections use TLS on port 993
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Acknowledgements
+
+Built on these open source libraries:
+
+- [emersion/go-imap](https://github.com/emersion/go-imap) — IMAP client library for Go (MIT)
+- [emersion/go-message](https://github.com/emersion/go-message) — internet message parsing (MIT)
+- [emersion/go-sasl](https://github.com/emersion/go-sasl) — SASL authentication (MIT)
+- [BurntSushi/toml](https://github.com/BurntSushi/toml) — TOML config parsing (MIT)

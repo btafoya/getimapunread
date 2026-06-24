@@ -1,0 +1,11 @@
+[accounts.personal]
+host = "imap.gmail.com"
+port = 993
+user = "you@gmail.com"
+pass = "your-app-password"
+
+[accounts.work]
+host = "imap.fastmail.com"
+port = 993
+user = "you@work.com"
+pass = "your-app-password"
