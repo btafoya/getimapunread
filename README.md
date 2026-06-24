@@ -1,5 +1,10 @@
 # getimapunread
 
+[![Go Report Card](https://goreportcard.com/badge/github.com/btafoya/getimapunread)](https://goreportcard.com/report/github.com/btafoya/getimapunread)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/btafoya/getimapunread)](go.mod)
+[![Release](https://img.shields.io/github/v/release/btafoya/getimapunread)](https://github.com/btafoya/getimapunread/releases)
+
 CLI tool for AI agents to retrieve unread email via IMAP with JSON-formatted results.
 
 Connects to one or more IMAP accounts using app passwords (no OAuth), fetches up to 50 unread messages from INBOX, and returns structured JSON — including errors — so agents can always parse the output.
@@ -85,6 +90,7 @@ getimapunread work
 Always valid JSON on stdout. Agents should branch on `status`.
 
 **Success:**
+
 ```json
 {
   "status": "ok",
